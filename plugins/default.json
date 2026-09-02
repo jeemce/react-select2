@@ -1,0 +1,11 @@
+{
+	"theme": "default",
+	"width": "resolve",
+	"placeholder": "",
+	"allowClear": false,
+	"closeOnSelect": true,
+	"dropdownAutoWidth": false,
+	"minimumResultsForSearch": 0,
+	"selectOnClose": false,
+	"tags": false
+}
