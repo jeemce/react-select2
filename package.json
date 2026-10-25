@@ -26,6 +26,7 @@
 		"./plugins/select2.js": "./plugins/select2.js"
 	},
 	"scripts": {
+		"watch": "vite",
 		"test": "npm run test:unit && npm run test:integration",
 		"test:unit": "vitest run tests/unit --config tests/vitest.config.js",
 		"test:integration": "vitest run tests/integration --config tests/vitest.config.js"
