@@ -9,12 +9,12 @@
   <script type="module">
     import React from 'https://esm.sh/react@18';
     import ReactDOM from 'https://esm.sh/react-dom@18/client';
-    import Select2Widget from './widgets/select2.tsx';
+    import Select2Widget from './widgets/Select2Widget.tsx';
 
     function App() {
       return React.createElement('div', { style: { padding: 20 } }, [
         React.createElement('h1', null, '@jeemce/react-select2 Playground'),
-        React.createElement(Select2Widget, { options: [{id: 1, text: 'Option 1'}, {id: 2, text: 'Option 2'}] })
+        React.createElement(Select2Widget, { option: [{id: 1, text: 'Option 1'}, {id: 2, text: 'Option 2'}] })
       ]);
     }
 
