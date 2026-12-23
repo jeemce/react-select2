@@ -2,9 +2,18 @@ import $ from 'jquery';
 import select2Installer from 'select2';
 import defaultPlugin from './default.json';
 
+/**
+ * @param {unknown} value
+ * @returns {boolean}
+ */
 export const isPlainObject = (value) =>
 	Object.prototype.toString.call(value) === '[object Object]';
 
+/**
+ * @template T
+ * @param {T} value
+ * @returns {T}
+ */
 export const cloneValue = (value) => {
 	if (Array.isArray(value)) {
 		return value.map((item) => cloneValue(item));
@@ -19,6 +28,11 @@ export const cloneValue = (value) => {
 	return value;
 };
 
+/**
+ * @param {unknown} baseValue
+ * @param {unknown} overrideValue
+ * @returns {unknown}
+ */
 export const mergeObject = (baseValue, overrideValue) => {
 	if (!isPlainObject(baseValue)) {
 		return cloneValue(overrideValue);
@@ -42,6 +56,11 @@ export const mergeObject = (baseValue, overrideValue) => {
 	return mergedValue;
 };
 
+/**
+ * @param {unknown} value
+ * @param {boolean} multiple
+ * @returns {string | number | string[] | number[] | null}
+ */
 export const normalizeValue = (value, multiple) => {
 	if (multiple) {
 		if (Array.isArray(value)) {
@@ -62,9 +81,15 @@ export const normalizeValue = (value, multiple) => {
 	return value == null || value === '' ? null : String(value);
 };
 
-export const isSameValue = (leftValue, rightValue) => {
-	const left = normalizeValue(leftValue, false);
-	const right = normalizeValue(rightValue, false);
+/**
+ * @param {unknown} leftValue
+ * @param {unknown} rightValue
+ * @param {boolean} [multiple=false]
+ * @returns {boolean}
+ */
+export const isSameValue = (leftValue, rightValue, multiple = false) => {
+	const left = normalizeValue(leftValue, multiple);
+	const right = normalizeValue(rightValue, multiple);
 
 	if (left === right) return true;
 	if (Array.isArray(left) && Array.isArray(right)) {
@@ -76,6 +101,10 @@ export const isSameValue = (leftValue, rightValue) => {
 	return false;
 };
 
+/**
+ * @param {string} [theme='']
+ * @returns {string}
+ */
 export const resolveThemeName = (theme = '') => {
 	if (theme === 'bootstrap3') {
 		return 'bootstrap';
@@ -84,6 +113,9 @@ export const resolveThemeName = (theme = '') => {
 	return theme;
 };
 
+/**
+ * @returns {import('jquery').JQuery}
+ */
 export const ensureSelect2 = () => {
 	if (typeof $.fn.select2 !== 'function' && typeof select2Installer === 'function') {
 		select2Installer(globalThis.window, $);
@@ -92,6 +124,9 @@ export const ensureSelect2 = () => {
 	return $;
 };
 
+/**
+ * @returns {Record<string, unknown>}
+ */
 export const getSelect2Defaults = () => {
 	if (typeof $.fn.select2 !== 'function') {
 		return {};
@@ -100,6 +135,11 @@ export const getSelect2Defaults = () => {
 	return cloneValue($.fn.select2.defaults?.defaults ?? {});
 };
 
+/**
+ * @param {string} key
+ * @param {unknown} value
+ * @returns {unknown}
+ */
 export const setGlobalDefault = (key, value) => {
 	const resolvedValue = key === 'theme' ? resolveThemeName(value) : value;
 
@@ -109,6 +149,10 @@ export const setGlobalDefault = (key, value) => {
 	return resolvedValue;
 };
 
+/**
+ * @param {Record<string, unknown>} defaults
+ * @returns {Record<string, unknown>}
+ */
 export const setGlobalDefaults = (defaults = {}) => {
 	for (const [key, value] of Object.entries(defaults)) {
 		setGlobalDefault(key, value);
@@ -117,6 +161,9 @@ export const setGlobalDefaults = (defaults = {}) => {
 	return getSelect2Defaults();
 };
 
+/**
+ * @returns {Record<string, unknown>}
+ */
 export const resetGlobalDefaults = () => {
 	if (typeof $.fn.select2 !== 'function') {
 		return {};
@@ -127,6 +174,12 @@ export const resetGlobalDefaults = () => {
 	return getSelect2Defaults();
 };
 
+/**
+ * @param {import('../select2.d.ts').Select2Plugin} [plugin={}]
+ * @param {import('../select2.d.ts').Select2DataItem[]} [option=[]]
+ * @param {string} [theme='']
+ * @returns {import('../select2.d.ts').Select2Plugin}
+ */
 export const buildPluginConfig = (plugin = {}, option = [], theme = '') => {
 	const mergedPlugin = mergeObject(
 		mergeObject(defaultPlugin, getSelect2Defaults()),
@@ -145,4 +198,7 @@ export const buildPluginConfig = (plugin = {}, option = [], theme = '') => {
 	return mergedPlugin;
 };
 
+/**
+ * @returns {import('../select2.d.ts').Select2Plugin}
+ */
 export const getDefaultPlugin = () => cloneValue(defaultPlugin);
